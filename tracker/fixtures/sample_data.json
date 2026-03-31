@@ -1,0 +1,22 @@
+[
+  {"model": "tracker.location", "pk": 1, "fields": {"name": "Torrey Pines State Reserve", "latitude": 32.9219, "longitude": -117.2519, "description": "Coastal bluffs and lagoon in San Diego"}},
+  {"model": "tracker.location", "pk": 2, "fields": {"name": "Salton Sea", "latitude": 33.3381, "longitude": -115.8283, "description": "Inland sea, great for shorebirds"}},
+  {"model": "tracker.location", "pk": 3, "fields": {"name": "Tijuana River NWR", "latitude": 32.5541, "longitude": -117.1235, "description": "Estuary and wetlands near border"}},
+  {"model": "tracker.location", "pk": 4, "fields": {"name": "Anza-Borrego Desert", "latitude": 33.2572, "longitude": -116.3911, "description": "Desert state park with raptors"}},
+
+  {"model": "tracker.bird", "pk": 1, "fields": {"species_name": "Pelecanus occidentalis", "common_name": "Brown Pelican", "family": "Pelecanidae", "notes": "Coastal waters, unmistakable", "photo": ""}},
+  {"model": "tracker.bird", "pk": 2, "fields": {"species_name": "Pandion haliaetus", "common_name": "Osprey", "family": "Pandionidae", "notes": "Fish hawk, hovers before diving", "photo": ""}},
+  {"model": "tracker.bird", "pk": 3, "fields": {"species_name": "Calypte anna", "common_name": "Anna's Hummingbird", "family": "Trochilidae", "notes": "Year-round resident in San Diego", "photo": ""}},
+  {"model": "tracker.bird", "pk": 4, "fields": {"species_name": "Numenius americanus", "common_name": "Long-billed Curlew", "family": "Scolopacidae", "notes": "Largest North American shorebird", "photo": ""}},
+  {"model": "tracker.bird", "pk": 5, "fields": {"species_name": "Buteo jamaicensis", "common_name": "Red-tailed Hawk", "family": "Accipitridae", "notes": "Common roadside raptor", "photo": ""}},
+  {"model": "tracker.bird", "pk": 6, "fields": {"species_name": "Geococcyx californianus", "common_name": "Greater Roadrunner", "family": "Cuculidae", "notes": "Iconic desert bird, rarely flies", "photo": ""}},
+  {"model": "tracker.bird", "pk": 7, "fields": {"species_name": "Phainopepla nitens", "common_name": "Phainopepla", "family": "Ptiliogonatidae", "notes": "Silky-flycatcher, loves mistletoe berries", "photo": ""}},
+
+  {"model": "tracker.sighting", "pk": 1, "fields": {"bird": 1, "location": 1, "date": "2026-03-15", "time": "08:30:00", "count": 4, "notes": "Soaring over the cliffs", "on_life_list": true}},
+  {"model": "tracker.sighting", "pk": 2, "fields": {"bird": 2, "location": 1, "date": "2026-03-15", "time": "09:10:00", "count": 1, "notes": "Hovering over lagoon, dove twice", "on_life_list": true}},
+  {"model": "tracker.sighting", "pk": 3, "fields": {"bird": 3, "location": 1, "date": "2026-03-20", "time": "07:45:00", "count": 2, "notes": "Feeding on coastal sage scrub flowers", "on_life_list": true}},
+  {"model": "tracker.sighting", "pk": 4, "fields": {"bird": 4, "location": 2, "date": "2026-02-28", "time": "10:00:00", "count": 3, "notes": "Probing mudflats near south end", "on_life_list": true}},
+  {"model": "tracker.sighting", "pk": 5, "fields": {"bird": 5, "location": 4, "date": "2026-01-10", "time": "14:00:00", "count": 1, "notes": "Perched on telephone pole off Hwy 78", "on_life_list": true}},
+  {"model": "tracker.sighting", "pk": 6, "fields": {"bird": 6, "location": 4, "date": "2026-01-10", "time": "15:30:00", "count": 1, "notes": "Running across the trail!", "on_life_list": true}},
+  {"model": "tracker.sighting", "pk": 7, "fields": {"bird": 7, "location": 3, "date": "2026-03-01", "time": "08:00:00", "count": 2, "notes": "Male glossy black, female gray — both in mistletoe", "on_life_list": true}}
+]

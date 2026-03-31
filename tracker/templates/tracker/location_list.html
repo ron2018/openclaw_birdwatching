@@ -1,0 +1,27 @@
+{% extends 'tracker/base.html' %}
+{% block title %}- Locations{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>📍 Locations</h2>
+  <a href="/locations/add/" class="btn btn-success btn-sm"><i class="bi bi-plus"></i> Add Location</a>
+</div>
+<div class="card">
+  <ul class="list-group list-group-flush">
+    {% for loc in locations %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ loc.name }}</strong>
+        {% if loc.latitude %}<span class="text-muted small ms-2">{{ loc.latitude }}, {{ loc.longitude }}</span>{% endif %}
+        {% if loc.description %}<br><small class="text-muted">{{ loc.description }}</small>{% endif %}
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-primary">{{ loc.sighting_count }} sighting{{ loc.sighting_count|pluralize }}</span>
+        <a href="/locations/{{ loc.pk }}/edit/" class="btn btn-sm btn-outline-secondary">Edit</a>
+      </div>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted">No locations yet. Add one!</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

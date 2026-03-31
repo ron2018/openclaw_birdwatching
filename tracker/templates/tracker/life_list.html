@@ -1,0 +1,32 @@
+{% extends 'tracker/base.html' %}
+{% block title %}- Life List{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>📋 Life List <span class="badge bg-success">{{ birds.count }} species</span></h2>
+  {% if user.is_authenticated %}
+  <a href="/birds/add/" class="btn btn-success btn-sm"><i class="bi bi-plus"></i> Add Bird</a>
+  {% endif %}
+</div>
+
+<div class="card">
+  <ul class="list-group list-group-flush">
+    {% for bird in birds %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ bird.common_name }}</strong>
+        <span class="text-muted small ms-2">{{ bird.species_name }}</span>
+        {% if bird.family %}<span class="badge bg-light text-dark ms-1">{{ bird.family }}</span>{% endif %}
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-primary">{{ bird.sighting_count }} sighting{{ bird.sighting_count|pluralize }}</span>
+        {% if user.is_authenticated %}
+        <a href="/birds/{{ bird.pk }}/edit/" class="btn btn-sm btn-outline-secondary">Edit</a>
+        {% endif %}
+      </div>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted">No birds on your life list yet. <a href="/sightings/add/">Log a sighting!</a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

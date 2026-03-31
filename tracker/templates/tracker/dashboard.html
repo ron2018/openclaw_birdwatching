@@ -1,0 +1,57 @@
+{% extends 'tracker/base.html' %}
+{% block title %}- Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">🦅 Dashboard</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card text-white bg-success text-center">
+      <div class="card-body">
+        <h1 class="display-4 fw-bold">{{ total_species }}</h1>
+        <p class="mb-0">Species on Life List</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card text-white bg-primary text-center">
+      <div class="card-body">
+        <h1 class="display-4 fw-bold">{{ total_sightings }}</h1>
+        <p class="mb-0">Total Sightings</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header bg-white fw-semibold">Recent Sightings</div>
+      <ul class="list-group list-group-flush">
+        {% for s in recent_sightings %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>🐦 <strong>{{ s.bird.common_name }}</strong> {% if s.location %}@ {{ s.location }}{% endif %}</span>
+          <span class="text-muted small">{{ s.date }}</span>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">No sightings yet. <a href="/sightings/add/">Log one!</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header bg-white fw-semibold">Top Locations</div>
+      <ul class="list-group list-group-flush">
+        {% for loc in top_locations %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>📍 {{ loc.name }}</span>
+          <span class="badge bg-secondary">{{ loc.sighting_count }}</span>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">No locations yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
